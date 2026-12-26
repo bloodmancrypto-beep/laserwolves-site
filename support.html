@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поддержка | Огненные Волки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .support-section { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 40px 20px; }
+        .support-container { background: rgba(20, 20, 20, 0.9); border: 1px solid rgba(255, 94, 0, 0.3); border-radius: 12px; padding: 40px; width: 100%; max-width: 600px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(217, 0, 0, 0.2); }
+        .support-container h1 { font-family: var(--font-heading); text-transform: uppercase; color: var(--fire-gold); text-align: center; margin-bottom: 30px; }
+        .support-textarea { width: 100%; min-height: 150px; padding: 15px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255, 94, 0, 0.2); border-radius: 6px; color: var(--text-main); font-family: var(--font-body); font-size: 1rem; resize: vertical; transition: border-color 0.3s ease; outline: none; margin-bottom: 20px; }
+        .support-textarea:focus { border-color: var(--fire-orange); box-shadow: 0 0 10px rgba(255, 94, 0, 0.2); }
+        .btn-send { width: 100%; background: linear-gradient(45deg, var(--fire-red), var(--fire-orange)); color: white; padding: 15px; border: none; border-radius: 6px; font-family: var(--font-heading); font-size: 1.2rem; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease; letter-spacing: 1px; margin-bottom: 15px; }
+        .btn-send:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 94, 0, 0.6); }
+        .btn-send:disabled { opacity: 0.5; cursor: not-allowed; background: #555; }
+        .warning-text { text-align: center; color: var(--fire-gold); font-size: 0.9rem; margin-bottom: 30px; padding: 10px; border: 1px dashed rgba(255, 94, 0, 0.5); border-radius: 6px; background: rgba(255, 94, 0, 0.05); line-height: 1.5; }
+        .support-divider { text-align: center; color: var(--text-muted); margin: 20px 0; font-size: 0.9rem; position: relative; }
+        .support-divider::before, .support-divider::after { content: ''; position: absolute; top: 50%; width: 30%; height: 1px; background: rgba(255, 94, 0, 0.2); }
+        .support-divider::before { left: 0; }
+        .support-divider::after { right: 0; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; }
+        .back-link:hover { color: var(--fire-orange); }
+        .success-msg { display: none; text-align: center; color: #7CFC00; padding: 15px; border: 1px solid #7CFC00; background: rgba(0, 255, 0, 0.1); border-radius: 6px; margin-bottom: 20px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <section class="support-section">
+        <div class="support-container">
+            <a href="index.html" class="back-link">← Вернуться на главную</a>
+            
+            <h1>Поддержка</h1>
+
+            <div id="success-message" class="success-msg">Письмо сформировано! Проверьте ваш почтовый клиент и нажмите «Отправить».</div>
+
+            <form id="support-form">
+                <textarea id="message-text" class="support-textarea" placeholder="Напишите ваше сообщение администратору..." required></textarea>
+                
+                <div class="warning-text">
+                    ⚠️ При нажатии «Отправить» откроется окно вашего почтового клиента с готовым письмом. Пожалуйста нажмите отправить когда вас перенесет в почтовый клиент.
+                </div>
+
+                <button type="submit" class="btn-send" id="send-btn">Оставить сообщение администратору</button>
+            </form>
+
+            <div class="support-divider">или</div>
+
+            <a href="https://vk.com/club_ognenie_volki" target="_blank" class="vk-button" style="width: 100%; justify-content: center;">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.575 2.389 7.255 2.389z"/></svg>
+                Свяжитесь с нами в ВК
+            </a>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('support-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const messageText = document.getElementById('message-text').value.trim();
+            const successMsg = document.getElementById('success-message');
+
+            if (!messageText) return;
+
+            const subject = encodeURIComponent('Сообщение с сайта (Поддержка)');
+            const body = encodeURIComponent(`Сообщение от посетителя сайта:\n\n${messageText}`);
+
+            // Открываем почтовый клиент с новым адресом
+            window.location.href = `mailto:laserwolves@mail.ru?subject=${subject}&body=${body}`;
+
+            successMsg.style.display = 'block';
+            document.getElementById('message-text').value = '';
+            
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на секцию | Огненные Волки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .form-section { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 40px 20px; }
+        .form-container { background: rgba(20, 20, 20, 0.9); border: 1px solid rgba(255, 94, 0, 0.3); border-radius: 12px; padding: 40px; width: 100%; max-width: 600px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(217, 0, 0, 0.2); }
+        .form-container h1 { font-family: var(--font-heading); text-transform: uppercase; color: var(--fire-gold); text-align: center; margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; display: flex; flex-direction: column; }
+        .form-group label { margin-bottom: 8px; font-weight: 600; color: var(--text-main); }
+        .form-group input, .form-group select { padding: 12px 15px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255, 94, 0, 0.2); border-radius: 6px; color: var(--text-main); font-family: var(--font-body); font-size: 1rem; transition: border-color 0.3s ease; outline: none; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--fire-orange); box-shadow: 0 0 10px rgba(255, 94, 0, 0.2); }
+        .form-group select option { background: #141414; color: #f4f4f4; }
+        .radio-group { display: flex; gap: 20px; margin-top: 5px; }
+        .radio-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 400; }
+        .radio-label input { appearance: none; width: 20px; height: 20px; border: 2px solid var(--fire-orange); border-radius: 50%; cursor: pointer; position: relative; transition: all 0.2s ease; }
+        .radio-label input:checked { background-color: var(--fire-orange); box-shadow: 0 0 10px rgba(255, 94, 0, 0.5); }
+        .warning-text { text-align: center; color: var(--fire-gold); font-size: 0.9rem; margin-bottom: 15px; padding: 10px; border: 1px dashed rgba(255, 94, 0, 0.5); border-radius: 6px; background: rgba(255, 94, 0, 0.05); line-height: 1.5; }
+        .btn-submit { width: 100%; margin-top: 10px; background: linear-gradient(45deg, var(--fire-red), var(--fire-orange)); color: white; padding: 15px; border: none; border-radius: 6px; font-family: var(--font-heading); font-size: 1.2rem; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease; letter-spacing: 1px; }
+        .btn-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 94, 0, 0.6); }
+        .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; background: #555; }
+        .success-message { display: none; text-align: center; color: var(--fire-gold); font-size: 1.2rem; padding: 20px 0; line-height: 1.6; }
+        .success-message h2 { font-family: var(--font-heading); margin-bottom: 15px; color: var(--fire-orange); font-size: 2rem; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; }
+        .back-link:hover { color: var(--fire-orange); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <section class="form-section">
+        <div class="form-container">
+            <a href="index.html" class="back-link">← Вернуться на главную</a>
+            
+            <h1>Запись на секцию</h1>
+
+            <form id="registration-form">
+                <div class="form-group">
+                    <label for="fio">Ваше ФИО *</label>
+                    <input type="text" id="fio" name="ФИО" required placeholder="Иванов Иван Иванович">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Номер телефона *</label>
+                    <input type="tel" id="phone" name="Телефон" required placeholder="+7 (999) 123-45-67">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Ваша электронная почта *</label>
+                    <input type="email" id="email" name="Email" required placeholder="example@mail.ru">
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Возраст ребенка *</label>
+                    <input type="number" id="age" name="Возраст_ребенка" required min="6" max="18" placeholder="Например: 12">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Удобный адрес *</label>
+                    <select id="address" name="Удобный_адрес" required>
+                        <option value="" disabled selected>Выберите школу</option>
+                        <optgroup label="Невский район (СПб)">
+                            <option value="Школа №26 (Невский район)">Школа №26</option>
+                            <option value="Школа №333 (Невский район)">Школа №333</option>
+                            <option value="Школа №346 (Невский район)">Школа №346</option>
+                            <option value="Школа №516 (Невский район)">Школа №516</option>
+                            <option value="Школа №691 (Невский район)">Школа №691</option>
+                            <option value="Школа №23 (Невский район)">Школа №23</option>
+                            <option value="Школа №334 (Невский район)">Школа №334</option>
+                        </optgroup>
+                        <optgroup label="Фрунзенский район (СПб)">
+                            <option value="Школа №230 (Фрунзенский район)">Школа №230</option>
+                        </optgroup>
+                        <optgroup label="Кудрово (Лен. область)">
+                            <option value="Кудровский образовательный центр №1, Центральная ул., 48">Кудровский образовательный центр №1</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Ранее занимались лазертагом? *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="Занимались_лазертагом" value="Да" required> Да
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="Занимались_лазертагом" value="Нет" required> Нет
+                        </label>
+                    </div>
+                </div>
+
+                <div class="warning-text">
+                    Сейчас вы перейдёте в почтовый клиент. Пожалуйста, нажмите «Отправить» в письме для рассмотрения вашей заявки.
+                </div>
+
+                <button type="submit" class="btn-submit" id="submit-btn" disabled>Отправить</button>
+            </form>
+
+            <div id="success-block" class="success-message">
+                <h2>Заявка сформирована!</h2>
+                <p>Письмо открыто в вашем почтовом клиенте. Пожалуйста, нажмите «Отправить» в нём, чтобы завершить оформление.</p>
+                <p style="font-size: 0.9rem; margin-top: 20px; color: var(--text-muted);">Мы рассмотрим вашу заявку в течение суток.</p>
+                <p style="font-size: 0.8rem; margin-top: 10px; color: var(--fire-orange);">Возврат на главную через 7 секунд...</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('registration-form');
+            const submitBtn = document.getElementById('submit-btn');
+            const successBlock = document.getElementById('success-block');
+            const inputs = form.querySelectorAll('input[required], select[required]');
+
+            function checkForm() {
+                let allFilled = true;
+                inputs.forEach(input => {
+                    if (input.type === 'radio') {
+                        if (!document.querySelector(`input[name="${input.name}"]:checked`)) allFilled = false;
+                    } else if (!input.value.trim() || input.value === '') {
+                        allFilled = false;
+                    }
+                });
+                submitBtn.disabled = !allFilled;
+            }
+
+            inputs.forEach(input => {
+                input.addEventListener('input', checkForm);
+                input.addEventListener('change', checkForm);
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const fio = document.getElementById('fio').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value;
+                const age = document.getElementById('age').value;
+                const address = document.getElementById('address').value;
+                const laserTag = document.querySelector('input[name="Занимались_лазертагом"]:checked').value;
+
+                const subject = encodeURIComponent('Заявка на секцию лазертага (Огненные Волки)');
+                const body = encodeURIComponent(
+                    `ФИО: ${fio}\n` +
+                    `Телефон: ${phone}\n` +
+                    `Электронная почта: ${email}\n` +
+                    `Возраст ребенка: ${age}\n` +
+                    `Удобный адрес: ${address}\n` +
+                    `Занимались лазертагом: ${laserTag}`
+                );
+
+                window.location.href = `mailto:telvic@mail.ru?subject=${subject}&body=${body}`;
+
+                form.style.display = 'none';
+                successBlock.style.display = 'block';
+                form.reset();
+                checkForm();
+
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 7000);
+            });
+        });
+    </script>
+</body>
+</html>

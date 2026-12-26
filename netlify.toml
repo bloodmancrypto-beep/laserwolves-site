@@ -1,0 +1,28 @@
+[build]
+  publish = "."
+
+# «Красивые» ссылки: страницы открываются и как /form, и как /form.html
+[[redirects]]
+  from = "/form"
+  to = "/form.html"
+  status = 200
+[[redirects]]
+  from = "/news"
+  to = "/news.html"
+  status = 200
+[[redirects]]
+  from = "/teams"
+  to = "/teams.html"
+  status = 200
+[[redirects]]
+  from = "/support"
+  to = "/support.html"
+  status = 200
+[[redirects]]
+  from = "/vyezd"
+  to = "/vyezd.html"
+  status = 200
+[[redirects]]
+  from = "/vyezd-games"
+  to = "/vyezd-games.html"
+  status = 200
