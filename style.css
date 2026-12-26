@@ -1340,3 +1340,77 @@ a.feature-card {
     .news-video-feed { gap: 15px; }
     .news-video-feed .video-item { padding: 5px; }
 }
+
+/* ===== Верхнее меню (правый верхний угол) ===== */
+.top-nav {
+    position: fixed;
+    top: 18px;
+    right: 24px;
+    display: flex;
+    gap: 8px;
+    z-index: 60;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 72vw;
+}
+.top-nav a {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-main);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: rgba(20, 20, 20, 0.72);
+    border: 1px solid rgba(255, 94, 0, 0.35);
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+.top-nav a:hover {
+    color: #fff;
+    background: linear-gradient(45deg, var(--fire-red), var(--fire-orange));
+    border-color: var(--fire-orange);
+    box-shadow: 0 4px 15px rgba(255, 94, 0, 0.45);
+}
+@media (max-width: 720px) {
+    .top-nav { position: static; justify-content: center; max-width: none; margin: 14px auto 0; padding: 0 10px; }
+    .top-nav a { font-size: 0.78rem; padding: 6px 10px; }
+}
+
+/* ===== Новогоднее оформление ===== */
+.ny-garland {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: auto;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.95;
+}
+.ny-tree {
+    position: fixed;
+    bottom: 0;
+    width: 170px; height: auto;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    filter: drop-shadow(0 0 16px rgba(80, 200, 120, 0.25));
+}
+.ny-tree.left { left: 8px; }
+.ny-tree.right { right: 8px; }
+.santa-hat {
+    position: absolute;
+    top: -44px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-8deg);
+    width: 118px;
+    height: auto;
+    z-index: 2;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.45));
+    pointer-events: none;
+}
+@media (max-width: 720px) {
+    .ny-tree { width: 110px; opacity: 0.4; }
+    .santa-hat { width: 88px; top: -32px; }
+}
