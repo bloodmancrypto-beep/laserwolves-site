@@ -13,7 +13,14 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-    background-color: var(--bg-dark);
+    background-color: #06070d;
+    /* Новогодний фон: тёмный градиент + огненное и зелёное свечение */
+    background-image:
+        radial-gradient(1200px 620px at 50% -12%, rgba(255, 94, 0, 0.10), transparent 60%),
+        radial-gradient(900px 520px at 88% 110%, rgba(28, 130, 70, 0.20), transparent 62%),
+        radial-gradient(900px 520px at 6% 112%, rgba(28, 130, 70, 0.18), transparent 62%),
+        linear-gradient(180deg, #0a1424 0%, #080d16 45%, #05070c 100%);
+    background-attachment: fixed;
     color: var(--text-main);
     font-family: var(--font-body);
     overflow-x: hidden;
@@ -1391,26 +1398,62 @@ a.feature-card {
 .ny-tree {
     position: fixed;
     bottom: 0;
-    width: 170px; height: auto;
+    width: 200px; height: auto;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.5;
+    opacity: 0.55;
     filter: drop-shadow(0 0 16px rgba(80, 200, 120, 0.25));
 }
 .ny-tree.left { left: 8px; }
 .ny-tree.right { right: 8px; }
 .santa-hat {
     position: absolute;
-    top: -40px;
+    top: -46px;
     left: 50%;
     transform: translateX(-50%) rotate(-8deg);
-    width: 122px;
+    width: 124px;
     height: auto;
     z-index: 2;
     filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.45));
     pointer-events: none;
 }
 @media (max-width: 720px) {
-    .ny-tree { width: 110px; opacity: 0.4; }
-    .santa-hat { width: 88px; top: -32px; }
+    .ny-tree { width: 130px; opacity: 0.45; }
+    .santa-hat { width: 92px; top: -36px; }
+}
+
+/* Новогодний снег на фоне */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+        radial-gradient(1.7px 1.7px at 40px 60px, #ffffff, transparent),
+        radial-gradient(1.4px 1.4px at 150px 30px, #ffffff, transparent),
+        radial-gradient(1.9px 1.9px at 95px 160px, #ffffff, transparent),
+        radial-gradient(1.3px 1.3px at 210px 110px, #ffffff, transparent);
+    background-size: 230px 230px;
+    animation: ny-snow 18s linear infinite;
+}
+@keyframes ny-snow {
+    from { background-position: 0 0, 0 0, 0 0, 0 0; }
+    to { background-position: 0 230px, 40px 230px, 0 230px, -30px 230px; }
+}
+
+/* Новогодние игрушки (шары) на фоне */
+.ny-ornaments {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before { animation: none; }
 }
